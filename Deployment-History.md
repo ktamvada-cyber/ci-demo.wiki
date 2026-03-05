@@ -1,6 +1,6 @@
 # CI/CD Deployment History
 
-**Last Updated:** March 5, 2026 at 10:59:34 AM UTC
+**Last Updated:** March 5, 2026 at 11:14:10 AM UTC
 
 This page is automatically generated and updated after every successful deployment.
 
@@ -47,7 +47,27 @@ Total unique commits deployed: **5**
 
 # 🔶 PRODUCTION
 
-No successful deployments found for production.
+## Current Deployment
+
+| Commit | PR | Author | Deployed By | Deployment Time |
+|--------|----|---------|--------------|-----------------|
+| [8d6877f](https://github.com/ktamvada-cyber/ci-demo/commit/8d6877fb226453f8d05a6389d8a59c6c9d854aee) | [#1](https://github.com/ktamvada-cyber/ci-demo/pull/1) | ktamvada-cyber | github-actions[bot] | Mar 5, 2026, 11:14 AM UTC |
+
+---
+
+## Recent Deployments (Latest 10)
+
+| Deployment ID | Commit | PR | Commit Message | Commit Author | Commit Time | Deployed By | Operation | Trigger | Workflow |
+|---------------|--------|-----|----------------|---------------|-------------|-------------|-----------|---------|----------|
+| 3987491954 | [8d6877f](https://github.com/ktamvada-cyber/ci-demo/commit/8d6877fb226453f8d05a6389d8a59c6c9d854aee) | [#1](https://github.com/ktamvada-cyber/ci-demo/pull/1) | Merge description filter from vm-ssh-deployment-migration | ktamvada-cyber | Mar 5, 2026, 10:56 AM UTC | github-actions[bot] | deploy | PR #9 | [22715228606](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22715228606) |
+
+---
+
+## Unique Deployment Timeline
+
+Total unique commits deployed: **1**
+
+- [`8d6877f`](https://github.com/ktamvada-cyber/ci-demo/commit/8d6877fb226453f8d05a6389d8a59c6c9d854aee) - Merge description filter from vm-ssh-deployment-migration (PR #1)
 
 ---
 
