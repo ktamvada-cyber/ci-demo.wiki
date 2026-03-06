@@ -344,3 +344,377 @@ Coverage Requirements:
 
 ---
 
+## 3. Ops Control Plane Workflow
+
+**File:** `.github/workflows/ops.yml`
+
+### Triggers
+1. `workflow_dispatch` - Manual execution from Actions UI
+2. `issue_comment` - ChatOps commands on designated Ops Console issue
+
+**Condition:** Only runs on Ops Console issue #2 (`OPS_ISSUE_NUMBER: 2`)
+
+### Purpose
+Provides operational commands for managing deployed applications: restart, redeploy, rollback.
+
+### Configuration
+```yaml
+Runner: self-hosted
+OPS_ISSUE_NUMBER: 2  # Commands only work on this issue
+VM Host: 192.168.64.2
+VM User: deploy
+VM App Path: /var/www/voicemodal
+Service Name: convirza-voiceagent
+Concurrency: ops (cancel-in-progress)
+Timeout: 15 minutes
+```
+
+### Authorized Users
+```javascript
+Staging: ktamvada-cyber, gromag
+Production: ktamvada-cyber, gromag
+```
+
+### Command Grammar
+
+#### Staging Commands
+```
+[staging-restart]
+[staging-redeploy sha=<40-char-hex>]
+[staging-redeploy sha=<tag>]
+[staging-rollback sha=<40-char-hex>]
+[staging-rollback steps=N]
+```
+
+#### Production Commands (Requires confirm=yes)
+```
+[prod-restart]
+[prod-redeploy sha=<40-char-hex> confirm=yes]
+[prod-redeploy sha=<tag> confirm=yes]
+[prod-rollback sha=<40-char-hex> confirm=yes]
+[prod-rollback steps=N confirm=yes]
+```
+
+**Rules:**
+- Case-sensitive
+- SHA can be 40-char hex, tag (v1.2.3), or branch (main)
+- Steps must be positive integer (1, 2, 3...)
+- Cannot mix `sha=` and `steps=`
+- Production redeploy/rollback MUST have `confirm=yes`
+
+### Operations
+
+#### RESTART
+**Purpose:** Restart service without changing code
+
+**What it does:**
+1. SSHs to VM
+2. Writes .env file with current SHA
+3. Runs `sudo systemctl restart convirza-voiceagent`
+4. Waits 3 seconds
+5. Health checks (10 retries, 2s interval)
+
+**Example:**
+```
+[staging-restart]
+```
+
+**Use when:**
+- Service is unresponsive
+- Need to reload env variables
+- No code changes needed
+
+---
+
+#### REDEPLOY
+**Purpose:** Deploy specific commit SHA
+
+**What it does:**
+1. Resolves ref (tag/branch/SHA) to commit SHA
+2. Verifies coverage gate (must have passing "test-coverage" check)
+3. SSHs to VM
+4. Executes:
+```bash
+cd /var/www/voicemodal
+git config --global --add safe.directory /var/www/voicemodal
+git fetch --prune --tags origin
+git reset --hard
+git clean -fd
+git checkout <SHA>
+# Write .env file
+sudo systemctl restart convirza-voiceagent
+# Health check (10 retries, 2s)
+```
+
+**Examples:**
+```
+[staging-redeploy sha=abc123def456789012345678901234567890abcd]
+[staging-redeploy sha=v1.2.3]
+[staging-redeploy sha=main]
+[prod-redeploy sha=v1.2.3 confirm=yes]
+```
+
+**Use when:**
+- Deploy specific known-good SHA
+- Deploy from tag (e.g., v1.2.3)
+- Forward deployment to specific commit
+
+---
+
+#### ROLLBACK
+**Purpose:** Revert to previous deployment
+
+**Methods:**
+
+##### A. Rollback by Steps (Recommended)
+Uses GitHub Deployments API to find previous successful deployments.
+
+**How it works:**
+1. Queries GitHub Deployments API for environment
+2. Filters deployments with ref matching SHA format (40-char hex)
+3. Checks deployment statuses - keeps only deployments that EVER achieved "success"
+4. Deduplicates SHAs, sorts newest first
+5. Calculates target:
+   - If current SHA found: `targetIndex = currentIndex + steps`
+   - If current SHA not found: `targetIndex = steps`
+6. Validates bounds
+7. Returns target SHA
+
+**Example history:**
+```
+Index 0: sha=cccc... (current)
+Index 1: sha=bbbb... (previous) ← steps=1
+Index 2: sha=aaaa... (2 back)   ← steps=2
+```
+
+**Examples:**
+```
+[staging-rollback steps=1]
+[prod-rollback steps=1 confirm=yes]
+[prod-rollback steps=2 confirm=yes]
+```
+
+##### B. Rollback by SHA
+Directly deploys specified SHA (no history lookup).
+
+**Examples:**
+```
+[staging-rollback sha=abc123def456789012345678901234567890abcd]
+[staging-rollback sha=v1.2.3]
+[prod-rollback sha=v1.2.3 confirm=yes]
+```
+
+**What rollback executes:**
+Same as redeploy - SSHs to VM, checks out target SHA, restarts service, health checks.
+
+---
+
+### Rollback Intelligence
+
+#### Primary: GitHub Deployments API
+```javascript
+// 1. Get all deployments for environment
+const deployments = await listDeployments({ environment });
+
+// 2. Filter to SHA-based refs only (skip ref=main, etc.)
+const shaDeployments = deployments.filter(d => 
+  /^[a-f0-9]{40}$/.test(d.ref)
+);
+
+// 3. Check each deployment's statuses
+// Keep if EVER achieved "success" state
+const successful = [];
+for (deployment of shaDeployments) {
+  const statuses = await listDeploymentStatuses({ deployment.id });
+  if (statuses.some(s => s.state === 'success')) {
+    successful.push(deployment.ref);
+  }
+}
+
+// 4. Deduplicate and sort newest first
+const uniqueShas = [...new Set(successful)];
+
+// 5. Calculate target index
+const currentIndex = uniqueShas.indexOf(currentSha);
+const targetIndex = (currentIndex >= 0) 
+  ? currentIndex + stepsBack 
+  : stepsBack;
+
+// 6. Return target
+return uniqueShas[targetIndex];
+```
+
+**Why this works:**
+- Handles deployments marked "inactive" by GitHub
+- Only uses successfully completed deployments
+- Deduplicates repeated deployments
+- Skips non-SHA refs (e.g., ref=main)
+
+### Coverage Gate
+Redeploy and rollback verify "test-coverage" check:
+- Check must exist for target SHA
+- Check must be completed
+- Check conclusion must be "success"
+- Fails if coverage < 70%
+
+### GitHub Deployment Tracking
+Creates deployment record for every operation:
+```javascript
+{
+  ref: targetSha,  // Always 40-char SHA
+  task: "${branch}:${action}",
+  environment: "staging" or "production",
+  payload: {
+    action: "restart" | "redeploy" | "rollback",
+    pr_number: "123" or null,
+    pr_branch: "feature_1",
+    target_sha: targetSha,
+    triggered_by: "username",
+    ops_workflow_run: runId
+  }
+}
+```
+
+**Branch Lookup Strategy:**
+1. Try PR association API
+2. Try branch HEAD lookup  
+3. Try deployment history
+4. Fallback to workflow trigger branch
+
+### Permissions
+```yaml
+contents: read        # Read code
+issues: write         # Post to Ops Console
+deployments: write    # Create deployment records
+checks: read          # Read coverage checks
+```
+
+### Workflow Dispatch Inputs
+When using Actions UI manually:
+- **environment:** staging or production
+- **action:** restart, redeploy, or rollback
+- **sha:** (optional) Commit SHA, tag, or branch
+- **steps:** (optional) Rollback steps (default=1)
+- **confirm:** (required for prod) Type "yes"
+
+### Output Comments
+
+#### Success
+```markdown
+### ✅ Rollback Operation SUCCEEDED
+
+Environment: production
+Operation: rollback
+Status: SUCCEEDED
+Target SHA: abc123...
+Rollback Method: steps-based (steps=1)
+Source: GitHub Deployments API
+VM Host: 192.168.64.2
+Service Status: ✅ Deployed
+
+URL: http://192.168.64.2/production
+```
+
+#### Validation Failure
+```markdown
+### ❌ Ops Command Rejected
+
+Error Details:
+❌ Invalid command: Production rollback requires confirm=yes
+Example: [prod-rollback steps=1 confirm=yes]
+```
+
+#### Coverage Gate Failure
+```markdown
+### ❌ Redeploy Blocked - Coverage Gate Failed
+
+Error Details:
+❌ Coverage check "test-coverage" not found for SHA abc123
+
+Coverage Requirements:
+- Coverage tests must run on target SHA
+- Coverage must be ≥70%
+- All tests must pass
+```
+
+### Key Features
+- ✅ Dual trigger (ChatOps + UI)
+- ✅ Rollback intelligence via Deployments API
+- ✅ Coverage gate for redeploy/rollback
+- ✅ Tag/branch resolution to SHA
+- ✅ Issue-based access control
+- ✅ Production confirmation gate
+- ✅ Health checking after operations
+- ✅ Full audit trail
+
+### Prerequisites
+1. Create Ops Console issue (#2)
+2. Set `OPS_ISSUE_NUMBER: 2` in workflow
+3. SSH private key in secrets: `SSH_PRIVATE_KEY`
+4. Environment secrets: `API_KEY`, `DB_HOST`
+5. At least one successful deployment (for rollback)
+
+### Troubleshooting
+
+#### "Commands only accepted on Ops Console issue #2"
+**Cause:** Posted on wrong issue  
+**Fix:** Post on issue #2
+
+#### "Production rollback requires confirm=yes"
+**Cause:** Missing confirmation  
+**Fix:** Add `confirm=yes`
+
+#### "No rollback target found"
+**Cause:** Insufficient deployment history  
+**Fix:** Check GitHub Environments UI, ensure >= (steps+1) deployments exist
+
+#### "Rollback steps exceed history"
+**Cause:** Requesting more steps than available  
+**Fix:** Reduce steps or use SHA-based rollback
+
+#### "Coverage check not found"
+**Cause:** Target SHA doesn't have coverage tests  
+**Fix:** Ensure tests ran on that SHA
+
+#### "Could not resolve ref to commit SHA"
+**Cause:** Tag/branch doesn't exist  
+**Fix:** Verify tag/branch name, check for typos
+
+---
+
+## Summary Table
+
+| Workflow | Trigger | Purpose | Runner | Deployment Method |
+|----------|---------|---------|--------|-------------------|
+| test-coverage.yml | PR/push/manual | Run tests, enforce coverage | ubuntu-latest | N/A |
+| deploy.yml | PR comments | Deploy code to VM | self-hosted | SSH to VM |
+| ops.yml | Issue comments/manual | Ops commands | self-hosted | SSH to VM |
+
+## Key Concepts
+
+### SHA-Based Deployment
+All workflows deploy exact commit SHAs, never branch names. Prevents "hitchhiker commits" where attackers add malicious code after approval.
+
+### Coverage Gate  
+Production deployments and ops operations require:
+- "test-coverage" check run exists
+- Status = "completed"
+- Conclusion = "success"
+- Coverage ≥ 70%
+
+### Environment Protection
+Production requires manual approval via GitHub Environments.
+
+### VM Deployment
+All deployments use SSH to VM at 192.168.64.2:
+1. git checkout <SHA>
+2. Write .env file with secrets
+3. sudo systemctl restart convirza-voiceagent
+4. Health check http://localhost:8000/
+
+### Rollback Mechanism
+Uses GitHub Deployments API as source of truth:
+- Filters successful deployments
+- Deduplicates SHAs
+- Calculates target by steps
+- Falls back gracefully if current SHA not in history
