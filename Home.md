@@ -718,3 +718,22 @@ Uses GitHub Deployments API as source of truth:
 - Deduplicates SHAs
 - Calculates target by steps
 - Falls back gracefully if current SHA not in history
+
+---
+
+## Additional Resources
+
+📊 **[Deployment Flow Visualization](Deployment-Flow-Visualization)** - Complete step-by-step flow diagrams for all workflows
+
+🔄 **[Rollback Mechanism Explained](Rollback-Mechanism-Explained)** - Deep dive into rollback algorithm with deduplication logic
+
+---
+
+## Quick Links
+
+- [Test Coverage Workflow](#1-test-coverage-workflow)
+- [Deploy Workflow](#2-deploy-on-comment-workflow)
+- [Ops Control Plane](#3-ops-control-plane-workflow)
+- [Summary Table](#summary-table)
+- [Key Concepts](#key-concepts)
+
