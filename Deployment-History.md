@@ -1,6 +1,6 @@
 # CI/CD Deployment History
 
-**Last Updated:** March 11, 2026 at 03:23:10 PM UTC
+**Last Updated:** March 11, 2026 at 03:26:10 PM UTC
 
 This page is automatically generated and updated after every successful deployment.
 
@@ -12,7 +12,7 @@ This page is automatically generated and updated after every successful deployme
 
 | Commit | PR | Author | Deployed By | Deployment Time |
 |--------|----|---------|--------------|-----------------|
-| [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | ktamvada-cyber | github-actions[bot] | Mar 11, 2026, 03:03 PM UTC |
+| [3d9cd95](https://github.com/ktamvada-cyber/ci-demo/commit/3d9cd950f5afe1fc1ccd3298697bb9c84065e6b6) | N/A | ktamvada-cyber | github-actions[bot] | Mar 11, 2026, 03:25 PM UTC |
 
 ---
 
@@ -20,6 +20,7 @@ This page is automatically generated and updated after every successful deployme
 
 | Deployment ID | Commit | PR | Commit Message | Commit Author | Commit Time | Deployed By | Operation | Trigger | Workflow |
 |---------------|--------|-----|----------------|---------------|-------------|-------------|-----------|---------|----------|
+| 4041379230 | [3d9cd95](https://github.com/ktamvada-cyber/ci-demo/commit/3d9cd950f5afe1fc1ccd3298697bb9c84065e6b6) | N/A | fix(ci): use needs.validate.outputs instead of steps.validate.outputs in deploy job | ktamvada-cyber | Mar 11, 2026, 03:21 PM UTC | github-actions[bot] | restart | Manual | [22960264461](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22960264461) |
 | 4041110719 | [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml | ktamvada-cyber | Mar 11, 2026, 01:07 PM UTC | github-actions[bot] | deploy | PR #14 | [22959090022](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22959090022) |
 | 4010893333 | [22487c2](https://github.com/ktamvada-cyber/ci-demo/commit/22487c2d91bd987e796e096c4e47abe1a132f868) | [#12](https://github.com/ktamvada-cyber/ci-demo/pull/12) | Merge PR display fix from vm-ssh-deployment-migration | ktamvada-cyber | Mar 5, 2026, 04:22 PM UTC | github-actions[bot] | rollback | PR #12 | [22821025793](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22821025793) |
 | 4010887647 | [18ff71d](https://github.com/ktamvada-cyber/ci-demo/commit/18ff71dbd505e5820cd004fa506a42b23a60c2c3) | [#12](https://github.com/ktamvada-cyber/ci-demo/pull/12) | Merge branch 'vm-ssh-deployment-migration' into feature_1 | ktamvada-cyber | Mar 8, 2026, 12:08 PM UTC | github-actions[bot] | redeploy | PR #12 | [22821001293](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22821001293) |
@@ -29,7 +30,6 @@ This page is automatically generated and updated after every successful deployme
 | 4010506889 | [0f76383](https://github.com/ktamvada-cyber/ci-demo/commit/0f763833a86b922121581246fc644c879ebb29b6) | [#12](https://github.com/ktamvada-cyber/ci-demo/pull/12) | Merge branch 'vm-ssh-deployment-migration' into feature_1 | ktamvada-cyber | Mar 8, 2026, 10:40 AM UTC | github-actions[bot] | restart | PR #12 | [22819419537](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22819419537) |
 | 4010501081 | [0f76383](https://github.com/ktamvada-cyber/ci-demo/commit/0f763833a86b922121581246fc644c879ebb29b6) | [#12](https://github.com/ktamvada-cyber/ci-demo/pull/12) | Merge branch 'vm-ssh-deployment-migration' into feature_1 | ktamvada-cyber | Mar 8, 2026, 10:40 AM UTC | github-actions[bot] | deploy | PR #12 | [22819395760](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22819395760) |
 | 4010375423 | [22487c2](https://github.com/ktamvada-cyber/ci-demo/commit/22487c2d91bd987e796e096c4e47abe1a132f868) | [#12](https://github.com/ktamvada-cyber/ci-demo/pull/12) | Merge PR display fix from vm-ssh-deployment-migration | ktamvada-cyber | Mar 5, 2026, 04:22 PM UTC | github-actions[bot] | rollback | PR #12 | [22818856183](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22818856183) |
-| 4010360539 | [a66ecd4](https://github.com/ktamvada-cyber/ci-demo/commit/a66ecd49695bc24289da33d43ebd022db9c85fe7) | [#12](https://github.com/ktamvada-cyber/ci-demo/pull/12) | Merge branch 'vm-ssh-deployment-migration' into feature_1 | ktamvada-cyber | Mar 5, 2026, 05:50 PM UTC | github-actions[bot] | rollback | PR #12 | [22818797418](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22818797418) |
 
 ---
 
@@ -37,11 +37,11 @@ This page is automatically generated and updated after every successful deployme
 
 Total unique commits deployed: **5**
 
+- [`3d9cd95`](https://github.com/ktamvada-cyber/ci-demo/commit/3d9cd950f5afe1fc1ccd3298697bb9c84065e6b6) - fix(ci): use needs.validate.outputs instead of steps.validate.outputs in deploy job
 - [`d1ce721`](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) - Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml (PR #14)
 - [`22487c2`](https://github.com/ktamvada-cyber/ci-demo/commit/22487c2d91bd987e796e096c4e47abe1a132f868) - Merge PR display fix from vm-ssh-deployment-migration (PR #14)
 - [`18ff71d`](https://github.com/ktamvada-cyber/ci-demo/commit/18ff71dbd505e5820cd004fa506a42b23a60c2c3) - Merge branch 'vm-ssh-deployment-migration' into feature_1 (PR #14)
 - [`0f76383`](https://github.com/ktamvada-cyber/ci-demo/commit/0f763833a86b922121581246fc644c879ebb29b6) - Merge branch 'vm-ssh-deployment-migration' into feature_1 (PR #14)
-- [`a66ecd4`](https://github.com/ktamvada-cyber/ci-demo/commit/a66ecd49695bc24289da33d43ebd022db9c85fe7) - Merge branch 'vm-ssh-deployment-migration' into feature_1 (PR #14)
 
 ---
 
@@ -51,7 +51,7 @@ Total unique commits deployed: **5**
 
 | Commit | PR | Author | Deployed By | Deployment Time |
 |--------|----|---------|--------------|-----------------|
-| [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | ktamvada-cyber | github-actions[bot] | Mar 11, 2026, 03:22 PM UTC |
+| [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | ktamvada-cyber | github-actions[bot] | Mar 11, 2026, 03:23 PM UTC |
 
 ---
 
