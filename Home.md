@@ -737,3 +737,26 @@ Uses GitHub Deployments API as source of truth:
 - [Summary Table](#summary-table)
 - [Key Concepts](#key-concepts)
 
+
+---
+
+## 📋 Testing & Validation
+
+### Staging Commands Test Report
+**[View Full Test Report →](Staging-Commands-Test-Report)**
+
+Comprehensive testing of all ChatOps staging commands using actual commits from authorized branches.
+
+**Test Summary:**
+- ✅ **12 unique commands tested**
+- ✅ **16 total test executions**
+- ✅ **100% success rate** for valid commands
+- 📅 **Test Date:** 2026-03-11 to 2026-03-12
+
+**Tested Commands:**
+- `[staging-restart]` - Service restart
+- `[staging-redeploy sha=...]` - Deploy specific commit
+- `[staging-rollback sha=...]` - Rollback to specific commit
+- `[staging-rollback steps=N]` - Rollback N deployments
+
+All commands validated with actual GitHub Deployments API integration.
