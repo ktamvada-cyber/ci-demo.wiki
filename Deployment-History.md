@@ -1,6 +1,6 @@
 # CI/CD Deployment History
 
-**Last Updated:** March 12, 2026 at 09:41:14 AM UTC
+**Last Updated:** March 12, 2026 at 09:49:27 AM UTC
 
 This page is automatically generated and updated after every successful deployment.
 
@@ -12,7 +12,7 @@ This page is automatically generated and updated after every successful deployme
 
 | Commit | PR | Author | Deployed By | Deployment Time |
 |--------|----|---------|--------------|-----------------|
-| [1abf407](https://github.com/ktamvada-cyber/ci-demo/commit/1abf407532ad5d95ebd78b03737dd5962114eca5) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | ktamvada-cyber | github-actions[bot] | Mar 12, 2026, 09:41 AM UTC |
+| [5eded61](https://github.com/ktamvada-cyber/ci-demo/commit/5eded616678ff24e96cee6233fe84c93cc291370) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | ktamvada-cyber | github-actions[bot] | Mar 12, 2026, 09:49 AM UTC |
 
 ---
 
@@ -20,6 +20,9 @@ This page is automatically generated and updated after every successful deployme
 
 | Deployment ID | Commit | PR | Commit Message | Commit Author | Commit Time | Deployed By | Operation | Trigger | Workflow |
 |---------------|--------|-----|----------------|---------------|-------------|-------------|-----------|---------|----------|
+| 4048885722 | [5eded61](https://github.com/ktamvada-cyber/ci-demo/commit/5eded616678ff24e96cee6233fe84c93cc291370) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Fix error message escaping with toJSON() | ktamvada-cyber | Mar 11, 2026, 11:45 AM UTC | github-actions[bot] | rollback | PR #14 | [22995949686](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22995949686) |
+| 4048870168 | [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml | ktamvada-cyber | Mar 11, 2026, 01:07 PM UTC | github-actions[bot] | rollback | PR #14 | [22995880790](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22995880790) |
+| 4048854900 | [1abf407](https://github.com/ktamvada-cyber/ci-demo/commit/1abf407532ad5d95ebd78b03737dd5962114eca5) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | feat(api): add new /api/status endpoint for deployment testing | ktamvada-cyber | Mar 11, 2026, 03:55 PM UTC | github-actions[bot] | redeploy | PR #14 | [22995814879](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22995814879) |
 | 4048816520 | [1abf407](https://github.com/ktamvada-cyber/ci-demo/commit/1abf407532ad5d95ebd78b03737dd5962114eca5) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | feat(api): add new /api/status endpoint for deployment testing | ktamvada-cyber | Mar 11, 2026, 03:55 PM UTC | github-actions[bot] | redeploy | PR #14 | [22995639827](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22995639827) |
 | 4048791980 | [1abf407](https://github.com/ktamvada-cyber/ci-demo/commit/1abf407532ad5d95ebd78b03737dd5962114eca5) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | feat(api): add new /api/status endpoint for deployment testing | ktamvada-cyber | Mar 11, 2026, 03:55 PM UTC | github-actions[bot] | redeploy | PR #14 | [22995528067](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22995528067) |
 | 4041978155 | [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml | ktamvada-cyber | Mar 11, 2026, 01:07 PM UTC | github-actions[bot] | rollback | PR #14 | [22962954828](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22962954828) |
@@ -27,21 +30,16 @@ This page is automatically generated and updated after every successful deployme
 | 4041643716 | [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml | ktamvada-cyber | Mar 11, 2026, 01:07 PM UTC | github-actions[bot] | rollback | PR #14 | [22961436634](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22961436634) |
 | 4041612220 | [5eded61](https://github.com/ktamvada-cyber/ci-demo/commit/5eded616678ff24e96cee6233fe84c93cc291370) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Fix error message escaping with toJSON() | ktamvada-cyber | Mar 11, 2026, 11:45 AM UTC | github-actions[bot] | redeploy | PR #14 | [22961298362](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22961298362) |
 | 4041592718 | [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml | ktamvada-cyber | Mar 11, 2026, 01:07 PM UTC | github-actions[bot] | redeploy | PR #14 | [22961213322](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22961213322) |
-| 4041524594 | [d4cac3f](https://github.com/ktamvada-cyber/ci-demo/commit/d4cac3f552621f1d4579ad777f9470303c77d180) | N/A | fix(ci): use needs.validate.outputs instead of steps in execute-ops job | ktamvada-cyber | Mar 11, 2026, 03:38 PM UTC | github-actions[bot] | redeploy | Manual | [22960913919](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22960913919) |
-| 4041379230 | [3d9cd95](https://github.com/ktamvada-cyber/ci-demo/commit/3d9cd950f5afe1fc1ccd3298697bb9c84065e6b6) | N/A | fix(ci): use needs.validate.outputs instead of steps.validate.outputs in deploy job | ktamvada-cyber | Mar 11, 2026, 03:21 PM UTC | github-actions[bot] | restart | Manual | [22960264461](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22960264461) |
-| 4041110719 | [d1ce721](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) | [#14](https://github.com/ktamvada-cyber/ci-demo/pull/14) | Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml | ktamvada-cyber | Mar 11, 2026, 01:07 PM UTC | github-actions[bot] | deploy | PR #14 | [22959090022](https://github.com/ktamvada-cyber/ci-demo/actions/runs/22959090022) |
 
 ---
 
 ## Unique Deployment Timeline
 
-Total unique commits deployed: **5**
+Total unique commits deployed: **3**
 
-- [`1abf407`](https://github.com/ktamvada-cyber/ci-demo/commit/1abf407532ad5d95ebd78b03737dd5962114eca5) - feat(api): add new /api/status endpoint for deployment testing (PR #14)
-- [`d1ce721`](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) - Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml (PR #14)
 - [`5eded61`](https://github.com/ktamvada-cyber/ci-demo/commit/5eded616678ff24e96cee6233fe84c93cc291370) - Merge vm-ssh-deployment-migration: Fix error message escaping with toJSON() (PR #14)
-- [`d4cac3f`](https://github.com/ktamvada-cyber/ci-demo/commit/d4cac3f552621f1d4579ad777f9470303c77d180) - fix(ci): use needs.validate.outputs instead of steps in execute-ops job
-- [`3d9cd95`](https://github.com/ktamvada-cyber/ci-demo/commit/3d9cd950f5afe1fc1ccd3298697bb9c84065e6b6) - fix(ci): use needs.validate.outputs instead of steps.validate.outputs in deploy job
+- [`d1ce721`](https://github.com/ktamvada-cyber/ci-demo/commit/d1ce7211df099a95cd5857c365eeeb022ead42b8) - Merge vm-ssh-deployment-migration: Move verification to validate job in ops.yml (PR #14)
+- [`1abf407`](https://github.com/ktamvada-cyber/ci-demo/commit/1abf407532ad5d95ebd78b03737dd5962114eca5) - feat(api): add new /api/status endpoint for deployment testing (PR #14)
 
 ---
 
